@@ -571,9 +571,9 @@
       };
 
       /* ---------------------------------------------------------
-         ラウンドイベント定義（毎ラウンド 15% の確率で発生）
+         ラウンドイベント定義（第3ラウンド以降・30% の確率で発生）
          --------------------------------------------------------- */
-      const ROUND_EVENT_CHANCE = 0.15;
+      const ROUND_EVENT_CHANCE = 0.30;
       const ROUND_EVENTS = [
         {
           id: 'midnight',
@@ -618,8 +618,8 @@
           desc: '「既読スルー」成功者に即座に +1点！'
         }
       ];
-
-      function rollRoundEvent() {
+      function rollRoundEvent(roundNum) {
+        if (roundNum < 3) return null;
         if (Math.random() >= ROUND_EVENT_CHANCE) return null;
         const idx = Math.floor(Math.random() * ROUND_EVENTS.length);
         return ROUND_EVENTS[idx];
@@ -969,7 +969,7 @@
 
       function startRound() {
         const defaultTarget = config.playerCount === 2 ? 8 : 10;
-        const ev = config.enableRoundEvents ? rollRoundEvent() : null;
+        const ev = config.enableRoundEvents ? rollRoundEvent(state.round) : null;
         state.activeEvent = ev;
 
         let adjustedTarget = defaultTarget;
